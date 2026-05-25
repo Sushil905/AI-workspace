@@ -1,0 +1,18 @@
+{
+  "name": "genai-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix backend-node && npm install --prefix frontend",
+    "dev": "concurrently -n api,web -c cyan,green \"npm run dev --prefix backend-node\" \"npm run dev --prefix frontend\"",
+    "dev:single": "npm run build && npm start --prefix backend-node",
+    "dev:api": "npm run dev --prefix backend-node",
+    "dev:web": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "db:setup": "npm run db:setup --prefix backend-node",
+    "go:test": "cd backend-go && GOCACHE=/private/tmp/go-build-cache go test ./..."
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
